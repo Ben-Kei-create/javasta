@@ -27,8 +27,8 @@ enum AppConfig {
 
     /// Public-facing privacy policy URL.
     /// Host a Markdown / HTML page (e.g. GitHub Pages) before submitting to the store.
-    static let privacyPolicyURL = URL(string: "https://ben-kei-create.github.io/javasta/privacy.html")!
+    static let privacyPolicyURL = URL(string: "https://www.givetex.org/apps/javasta/privacy/")!
 
     /// App support page URL — shown in App Store listing and required by Apple.
-    static let supportURL = URL(string: "https://ben-kei-create.github.io/javasta/support.html")!
+    static let supportURL = URL(string: "https://www.givetex.org/apps/javasta/support/")!
 }

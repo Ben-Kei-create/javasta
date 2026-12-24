@@ -8,7 +8,7 @@
 - Swiftのコードは変更していません（PrivacyInfo・アイコン・課金・復元ボタンは既に入っていました）
 
 ## Xcodeでのビルド手順
-1. `git clone https://github.com/Ben-Kei-create/javasta.git && cd javasta && git checkout claude/submission-prep`（既にあるなら `git fetch && git checkout claude/submission-prep`）
+1. `git clone https://github.com/Ben-Kei-create/javasta.git && cd javasta && git checkout main`（既にあるなら `git fetch && git checkout main && git pull`）
 2. Xcodeで直接開けます（XcodeGen不要）
 3. `open Javasta.xcodeproj` → 実機かシミュレータで起動確認
 4. 確認点：
@@ -21,7 +21,7 @@
 ## 本人の作業として残っているもの
 - AppConfig.swift の appStoreID が 6774210087 になっているので、App Store Connect に登録済みのはず。その画面でバージョン1.0を作成
 - 課金アイテム com.fumiakiMogi777.Javasta.premium（非消耗型）を App Store Connect で作成し、1.0 の提出に含める
-- プライバシーポリシー・サポートURLが ben-kei-create.github.io/javasta/ を指している。GitHub Pages が有効か確認（無効なら GiveTeX の /apps/javasta/ に揃える案を用意済み、公開は確認後）
+- プライバシー・サポートURL：アプリ内と申請の両方で GiveTeX の https://www.givetex.org/apps/javasta/privacy/ と /support/ を使う（2026-12-24 公開済み）
 - ウィジェットを出すなら Docs/WidgetKit-Setup.md の手順で Widget Extension を追加
 - iCloud（キー値同期）を使う設定なので、Signing & Capabilities で iCloud が有効になっているか確認
 - iPhone 6.9インチと iPad 13インチのスクリーンショット

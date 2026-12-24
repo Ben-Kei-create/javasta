@@ -91,8 +91,8 @@ Java,SE,Silver,Gold,資格,試験,問題集,プログラミング,Oracle,Java17,
 - [ ] 説明文（日本語）
 - [ ] 説明文（英語）※ Apple が要求する場合
 - [ ] キーワード
-- [ ] サポート URL: `https://ben-kei-create.github.io/javasta/support.html`
-- [ ] プライバシーポリシー URL: `https://ben-kei-create.github.io/javasta/privacy.html`
+- [ ] サポート URL: `https://www.givetex.org/apps/javasta/support/`
+- [ ] プライバシーポリシー URL: `https://www.givetex.org/apps/javasta/privacy/`
 - [ ] カテゴリ
 - [ ] 年齢区分
 - [ ] スクリーンショット（iPhone 6.9" 必須・iPad 推奨）
