@@ -104,7 +104,6 @@ struct AllQuizzesView: View {
         }
         .navigationTitle(level.displayName)
         .navigationBarTitleDisplayMode(.inline)
-        .preferredColorScheme(.dark)
         .sheet(isPresented: $showPaywall) {
             PremiumPaywallView()
         }

@@ -1,7 +1,7 @@
 import Testing
 @testable import Javasta
 
-@Suite("Javaトークナイザー") struct JavaTokenizerTests {
+@MainActor @Suite("Javaトークナイザー") struct JavaTokenizerTests {
     @Test("文字列リテラル外の行コメントが正しくトークン化されること") func testLineCommentStartsOutsideStringLiteral() {
         let tokens = JavaTokenizer.tokenize(#"String url = "https://example.com"; // comment"#)[0]
 

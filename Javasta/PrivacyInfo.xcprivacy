@@ -27,7 +27,8 @@
                 UserDefaults / NSUserDefaults
                 Used to persist: daily goal, exam date, code zoom level,
                 syntax theme, learning streak, review queue, and mock exam history.
-                All data remains on-device and is never transmitted.
+                Data stays on-device. Optional iCloud Key-Value sync uses the
+                user's Apple ID and is not collected by the developer.
 
                 Approved reason: CA92.1
                   "Declare this reason to access the defaults system to

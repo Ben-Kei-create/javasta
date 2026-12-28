@@ -3,13 +3,14 @@ import SwiftUI
 
 struct PremiumPaywallView: View {
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.openURL) private var openURL
     @State private var purchase = PurchaseManager.shared
 
     private let features: [(icon: String, color: Color, title: String, body: String)] = [
-        ("graduationcap.fill",  .orange,        "模擬試験（Silver）",   "本番形式・時間制限・採点付き"),
+        ("graduationcap.fill",  .orange,        "模擬試験",             "本番形式・時間制限・採点付き"),
         ("star.fill",           .yellow,        "Gold 問題すべて",       "Java Gold 全問・解説・統計"),
         ("chart.bar.fill",      Color(red: 0.4, green: 0.8, blue: 0.4), "Gold 統計",    "正答率・弱点分野を可視化"),
-        ("icloud.fill",         .cyan,          "クラウド同期",          "複数デバイス間で進捗を共有"),
+        ("arrow.counterclockwise", .cyan,       "買い切り",              "一度の購入で継続利用できます"),
     ]
 
     var body: some View {
@@ -41,9 +42,11 @@ struct PremiumPaywallView: View {
             }
             .navigationBarTitleDisplayMode(.inline)
         }
-        .preferredColorScheme(.dark)
-        .alert("購入エラー", isPresented: .constant(purchase.purchaseError != nil)) {
-            Button("OK", role: .cancel) {}
+        .alert("購入エラー", isPresented: Binding(
+            get: { purchase.purchaseError != nil },
+            set: { if !$0 { purchase.clearPurchaseError() } }
+        )) {
+            Button("OK", role: .cancel) { purchase.clearPurchaseError() }
         } message: {
             Text(purchase.purchaseError ?? "")
         }
@@ -117,7 +120,7 @@ struct PremiumPaywallView: View {
         VStack(spacing: Spacing.sm) {
             // Price display
             HStack(alignment: .firstTextBaseline, spacing: 6) {
-                Text(purchase.product?.displayPrice ?? "¥900")
+                Text(purchase.product?.displayPrice ?? "¥980")
                     .font(.system(size: 36, weight: .heavy).monospacedDigit())
                     .foregroundStyle(Color.jbAccent)
                 Text("買い切り")
@@ -167,10 +170,29 @@ struct PremiumPaywallView: View {
     // MARK: Footer
 
     private var footerNote: some View {
-        Text("購入は一度だけ。買い切り価格で永久にご利用いただけます。\nApp Store のアカウント規約が適用されます。")
-            .font(.system(size: 11))
-            .foregroundStyle(Color.jbSubtext.opacity(0.7))
-            .multilineTextAlignment(.center)
-            .lineSpacing(3)
+        VStack(spacing: Spacing.sm) {
+            Text("購入は一度だけ。買い切り価格で継続してご利用いただけます。\nApp Store のアカウント規約が適用されます。")
+                .font(.system(size: 11))
+                .foregroundStyle(Color.jbSubtext.opacity(0.7))
+                .multilineTextAlignment(.center)
+                .lineSpacing(3)
+
+            HStack(spacing: Spacing.md) {
+                Button("プライバシーポリシー") {
+                    openURL(AppConfig.privacyPolicyURL)
+                }
+                Button("サポート") {
+                    openURL(AppConfig.supportURL)
+                }
+            }
+            .font(.system(size: 12, weight: .semibold))
+            .foregroundStyle(Color.jbAccent)
+
+            Text(AppConfig.trademarkDisclaimer)
+                .font(.system(size: 10))
+                .foregroundStyle(Color.jbSubtext.opacity(0.7))
+                .multilineTextAlignment(.center)
+                .lineSpacing(3)
+        }
     }
 }

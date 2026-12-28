@@ -274,6 +274,17 @@ struct SettingsView: View {
                                     openURL(AppConfig.supportURL)
                                 }
                             )
+                            Divider()
+                                .background(Color.jbBorder)
+                                .padding(.horizontal, Spacing.md)
+                            Text(AppConfig.trademarkDisclaimer)
+                                .font(.system(size: 11))
+                                .foregroundStyle(Color.jbSubtext)
+                                .lineSpacing(3)
+                                .padding(.horizontal, Spacing.md)
+                                .padding(.vertical, 12)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .background(Color.jbCard)
                         }
                     }
 
@@ -299,6 +310,14 @@ struct SettingsView: View {
             }
         } message: {
             Text("設定した受験日時を削除します。")
+        }
+        .alert("購入エラー", isPresented: Binding(
+            get: { store.purchaseError != nil },
+            set: { if !$0 { store.clearPurchaseError() } }
+        )) {
+            Button("OK", role: .cancel) { store.clearPurchaseError() }
+        } message: {
+            Text(store.purchaseError ?? "")
         }
         .alert("学習進捗をリセット", isPresented: $showResetConfirm) {
             Button("キャンセル", role: .cancel) {}
