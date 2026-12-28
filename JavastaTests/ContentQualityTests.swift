@@ -1,7 +1,7 @@
 import Testing
 @testable import Javasta
 
-@Suite("コンテンツ品質") struct ContentQualityTests {
+@MainActor @Suite("コンテンツ品質") struct ContentQualityTests {
     @Test("リリース品質ゲートがクリーンであること") func testReleaseContentQualityGatesAreClean() {
         let explanationReport = QuestionBank.explanationAuditReport()
         #expect(explanationReport.needsAttentionCount == 0, "\(formattedExplanationIssues(explanationReport.issues))")
