@@ -87,6 +87,10 @@ final class PurchaseManager {
         }
     }
 
+    func clearPurchaseError() {
+        purchaseError = nil
+    }
+
     // MARK: - Internal
 
     private func fetchProduct() async {

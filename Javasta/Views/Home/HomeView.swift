@@ -67,14 +67,18 @@ struct HomeView: View {
         } message: {
             Text(emptySessionMessage)
         }
-        .preferredColorScheme(.dark)
+        .onAppear {
+            if selectedExamVersionRaw != JavaExamVersion.se17.rawValue {
+                selectedExamVersionRaw = JavaExamVersion.se17.rawValue
+            }
+        }
     }
 
     // MARK: Header
 
     private var headerSection: some View {
         HStack(alignment: .center, spacing: Spacing.sm) {
-            Text("JavaSta")
+            Text("Javasta")
                 .font(.system(size: 30, weight: .bold, design: .default))
                 .foregroundStyle(Color.jbText)
                 .lineLimit(1)
@@ -129,7 +133,6 @@ struct HomeView: View {
             }
 
             levelPicker
-            examVersionPicker
 
             HStack(spacing: Spacing.sm) {
                 CommandMetric(
@@ -215,45 +218,6 @@ struct HomeView: View {
                 .buttonStyle(.jbScaled)
                 .sensoryFeedback(.selection, trigger: selectedLevelRaw)
                 .accessibilityIdentifier("home-level-\(level.rawValue)")
-            }
-        }
-    }
-
-    /// SE 11 / SE 17 の試験バージョン切り替えピッカー。
-    /// 試験バージョンはホーム画面で視認しにくかったため、Level ピッカーの直下に追加。
-    private var examVersionPicker: some View {
-        HStack(spacing: Spacing.xs) {
-            ForEach(JavaExamVersion.allCases, id: \.self) { version in
-                let unavailable = selectedLevel == .silver && version == .se11
-                Button(action: {
-                    withAnimation(.jbSpring) {
-                        selectedExamVersionRaw = version.rawValue
-                    }
-                }) {
-                    Text(version.displayName.replacingOccurrences(of: "Java ", with: ""))
-                        .font(.system(size: 11, weight: .semibold))
-                        .foregroundStyle(unavailable ? Color.clear : (selectedVersion == version ? Color.jbAccent : Color.jbSubtext))
-                        .frame(maxWidth: .infinity)
-                        .frame(height: 24)
-                        .background(
-                            RoundedRectangle(cornerRadius: Radius.sm)
-                                .fill(selectedVersion == version
-                                      ? Color.jbAccent.opacity(0.12)
-                                      : Color.clear)
-                                .overlay(
-                                    RoundedRectangle(cornerRadius: Radius.sm)
-                                        .stroke(
-                                            selectedVersion == version
-                                                ? Color.jbAccent.opacity(0.6)
-                                                : Color.jbBorder.opacity(0.4),
-                                            lineWidth: 1
-                                        )
-                                )
-                        )
-                }
-                .buttonStyle(.jbScaled)
-                .sensoryFeedback(.selection, trigger: selectedExamVersionRaw)
-                .accessibilityIdentifier("home-version-\(version.rawValue)")
             }
         }
     }
@@ -1010,7 +974,6 @@ struct QuizSheetView: View {
                         }
                     }
             }
-            .preferredColorScheme(.dark)
             .environment(\.openURL, OpenURLAction { url in
                 if let id = GlossaryTerm.parse(url: url) {
                     glossaryPath.append(id)

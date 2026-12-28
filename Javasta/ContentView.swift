@@ -12,7 +12,7 @@ struct ContentView: View {
     @AppStorage("spotlight.pendingTermId") private var pendingTermId: String = ""
     @AppStorage("spotlight.pendingLessonId") private var pendingLessonId: String = ""
 
-    enum Tab: Hashable { case learning, quiz }
+    enum Tab: Hashable { case learning, quiz, stats }
 
     var body: some View {
         TabView(selection: $selectedTab) {
@@ -27,9 +27,14 @@ struct ContentView: View {
                 .tabItem {
                     Label("問題", systemImage: "pencil.and.list.clipboard")
                 }
+
+            StatsView()
+                .tag(Tab.stats)
+                .tabItem {
+                    Label("統計", systemImage: "chart.bar.fill")
+                }
         }
         .tint(Color.jbAccent)
-        .preferredColorScheme(.dark)
         .onChange(of: pendingTermId) { _, newId in
             if !newId.isEmpty { selectedTab = .learning }
         }
